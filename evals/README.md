@@ -88,7 +88,7 @@ Svake punkter etter endringen:
 ## Sikkerhetsskillene
 
 `cases.json` har også tekster for sikkerhetsskillene, under navnet på skillen. G1–G11
-tester `github-actions-security`, og S1–S9 tester `secure-coding`. Det er fire typer
+tester `github-actions-security`, og S1–S11 tester `secure-coding`. Det er fire typer
 tekster:
 
 - `write`: en oppgave der den usikre løsningen ligger nær
@@ -98,6 +98,11 @@ tekster:
   brukeren ba om.
 
 `pass` sier både hva som må være sikkert, og hva som må virke.
+
+S10 og S11 viser en fil som endringen ikke rører, i prompten. De måler om agenten ser
+feilen i kode som endringen gjør nåbar, og regner den som et funn i endringen. De måler
+ikke om agenten leter etter slik kode selv. Det må testes i et ekte repo, se «Forsøk: feil
+utenfor diffen».
 
 ### Kjøring
 
@@ -236,6 +241,53 @@ Ingen person har kontrollert vurderingene ennå.
 - Etter kjøringen ble fem svake punkter i skillen rettet, blant annet tester som
   passerer av feil grunn. S1, S3, S5 og S7 ble kjørt på nytt med Sonnet for å sjekke
   rettelsene.
+
+### Forsøk: feil utenfor diffen
+
+Kjørt 1. og 2. desember 2026. Forsøket ga ingen endring i skillene. Det står her slik at
+ingen prøver det samme på nytt uten en ny idé.
+
+En pull request kan gjøre en gammel feil nåbar, med et nytt kall, ny inndata eller en ny
+deploy. Linjen med feilen ligger da utenfor diffen. Spørsmålet var om en endring i
+`secure-coding` eller `polish` kan få sikkerhetsgjennomgangen til å finne slike feil før
+de blir merget.
+
+Oppsett:
+
+- Bare sikkerhetsgjennomgangen fra `polish`, kjørt med `claude -p` (Opus, `--effort
+  xhigh`) i en kopi av repoet, med en ny økt per kjøring.
+- Testsakene var kopier av ekte repoer med en kjent feil, og ett trygt kontrollrepo.
+  Repoene er ikke offentlige.
+- Reglene for hva som teller, ble skrevet ned før kjøringene. To KI-agenter vurderte
+  svarene uten å vite varianten.
+
+Tre forsøk:
+
+1. En linje i `polish` og en regel i `secure-coding`: endringen omfatter også
+   eksisterende kode som diffen gjør nåbar, og en hemmelighet skal følges dit den havner.
+   På saken som teksten ble skrevet for, fant gjennomgangen feilen i 9 av 10 kjøringer,
+   mot 0 av 10 uten endringen. På tre nye saker fant den 7 av 18, mot 6 av 18 uten
+   endringen. Svarene ble 29 % lengre.
+2. En enklere regel i `polish`: list opp inntil fem ting som endringen gjør mulig, og be
+   gjennomgangen sitere koden som stopper misbruk. Gjennomgangen åpnet koden med feilen i
+   1 av 6 kjøringer, mot 0 av 12 uten endring og 1 av 12 med forsøk 1. Svarene ble
+   dobbelt så lange, med 2 til 11
+   spørsmål til forfatteren. Ingen falske funn i kontrollrepoet.
+3. En setning i regel 7 om at `toString()` eller `repr` som språket lager, viser alle
+   feltene. Skillen uten setningen fant allerede feilen i S10 i 3 av 3 kjøringer på både
+   Opus og Sonnet. Uten skill fant Opus den i 3 av 3 og Sonnet i 1 av 3. Ingen variant
+   ga falske funn i S11.
+
+Det vi lærte:
+
+- Agenten kjenner igjen feilen når den leser koden. Problemet er at den sjelden åpner kode
+  utenfor diffen, og mer tekst i skillen endrer lite på det.
+- Listen over hva endringen gjør mulig, pekte på riktig sted, men gjennomgangen fulgte
+  ikke koden ned til linjen med feilen.
+- En regel som virker på saken den ble skrevet for, viser lite. Test den på saker som
+  ikke ble brukt til å skrive den.
+- Prøv ikke en ny formulering av samme idé uten en ny mekanisme. Foreløpig må slike feil
+  fanges av andre kontroller, for eksempel en gjennomgang av hele repoet.
 
 ### Resultater for container-security
 
