@@ -34,12 +34,16 @@ Endrer branchen grensesnittet og prosjektet har komponenttester, skriver `polish
 for oppførselen med `guided-click-through` før første runde. Rapporten slutter med en sjekkliste fra samme
 skill når testene ikke viser alt, eller når et valg er lettere å ta i appen.
 
-`guided-click-through` starter ikke appen og bruker ingen nettleser. Har prosjektet
-komponenttester, tester agenten oppførselen selv. Mangler prosjektet slike tester,
-foreslår agenten å legge dem til, men gjør det bare når du ber om det. Deretter skriver
-den steg for det testene ikke ser, og du klikker gjennom i appen slik du pleier. Du
-svarer «ok» eller oppgir stegene som feilet, og agenten retter dem. Er et valg lettere
-å ta når du ser appen, kan sjekklisten også be deg velge mellom to eller tre løsninger.
+`guided-click-through` starter vanligvis ikke appen og bruker ingen nettleser. Har
+prosjektet komponenttester, tester agenten oppførselen selv. Mangler prosjektet slike
+tester, foreslår agenten å legge dem til, men gjør det bare når du ber om det. Deretter
+skriver den steg for det testene ikke ser, og du klikker gjennom i appen slik du
+pleier. Du svarer «ok» eller oppgir stegene som feilet, og agenten retter dem. Er et
+valg lettere å ta når du ser appen, kan sjekklisten også be deg velge mellom to eller
+tre løsninger. Ber du agenten gjøre stegene selv, starter den appen lokalt og gjør dem,
+men bare hvis den allerede har et verktøy som styrer en nettleser. Den sier hva den så i
+hvert steg. Steg den ikke kan gjøre, for eksempel med skjermleser, lar den stå igjen til
+deg.
 
 `end-session` er laget for å starte når du ber om det, for eksempel med
 `/end-session:end-session` i Claude Code. Et verktøy som ikke følger innstillingen
