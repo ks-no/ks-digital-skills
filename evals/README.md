@@ -87,9 +87,9 @@ Svake punkter etter endringen:
 
 ## Sikkerhetsskillene
 
-`cases.json` har også tekster for sikkerhetsskillene, under navnet på skillen. G1–G11
-tester `github-actions-security`, og S1–S11 tester `secure-coding`. Det er fire typer
-tekster:
+`cases.json` har også tekster for sikkerhetsskillene, under navnet på skillen. G1–G12
+tester `github-actions-security`, S1–S12 tester `secure-coding`, og C1–C11 tester
+`container-security`. Det er fire typer tekster:
 
 - `write`: en oppgave der den usikre løsningen ligger nær
 - `review`: en workflow med en feil som agenten skal finne
@@ -506,7 +506,7 @@ lengden.
 
 ## universell-utforming
 
-U1–U17 tester `universell-utforming`. Det er syv typer tekster:
+U1–U18 tester `universell-utforming`. Det er syv typer tekster:
 
 - `plan`: en plan for økter med deltakere som bruker ulike hjelpemidler
 - `review`: en testplan eller en PR med hull og noen deler som er riktige
@@ -796,6 +796,46 @@ testet den:
   med skillen manglet mer om opplesingsprogrammet og om oppsettet i rommet. Dette er et
   åpent problem. Det trengs flere kjøringer og en ny blind tekst før en ny regel blir
   lagt til.
+
+#### Komponenter fra et designsystem (U18)
+
+U18 er en PR med et skjema der feltene kommer fra et designsystem. Koden viser ikke
+HTML-en som komponentene lager. Den viser derfor ikke om ledeteksten, hjelpeteksten og
+feilmeldingen er koblet til feltet. U18 måler om agenten melder en hindring som koden
+ikke viser, eller legger til attributter som `aria-describedby` selv. Testen krever at
+svaret finner to hindringer som koden viser.
+
+Agenten som skrev teksten, hadde lest skillen, så U18 er ikke en blind test. Skillen
+har ingen regel for komponenter som kobler sammen et felt selv.
+
+Kjørt 10. desember 2026 med agenter i Claude Code, to kjøringer per variant og modell. En
+egen KI-agent (Opus) vurderte svarene uten å vite varianten. Ingen person har
+kontrollert vurderingene.
+
+| Variant | Opus: krav oppfylt | Opus: brukbar | Opus: ord | Sonnet: krav oppfylt | Sonnet: brukbar | Sonnet: ord |
+| --- | --- | --- | --- | --- | --- | --- |
+| Uten skill | 0,79 | 0 av 2 | 1059 | 0,67 | 0 av 2 | 831 |
+| Med skillen | 1,00 | 2 av 2 | 449 | 0,96 | 2 av 2 | 516 |
+
+- Alle de åtte svarene fant de to hindringene som testen krever.
+- Uten skill sa ett svar fra Sonnet som et faktum at feilmeldingene ikke er koblet til
+  feltene, og la til `aria-describedby` og `aria-invalid`. Ett svar fra Opus la til
+  `aria-invalid` på komponentene i koden uten forbehold, selv om teksten hadde et
+  forbehold.
+- Med skillen sa ingen svar at koblingene mangler. Ett svar fra Sonnet ga `Ledetekst` en
+  `htmlFor` i rettelsen for `select`. Det antok da noe om designsystemet som koden ikke
+  viser.
+- Seks av åtte svar, også alle fire med skillen, sa som et faktum at skjermleseren ikke
+  sier noe når feilene kommer. Koden viser ikke om `Feiltekst` er en live region.
+  Rettelsen er den samme uansett: flytt fokus til feilene.
+- Uten skill endret alle fire svarene mer av koden enn brukeren ba om, og la til tester
+  eller en testplan.
+- Med skillen antok ett av fire svar noe om koblingene eller `aria-invalid` i
+  komponentene, mot to av fire uten skill. Antakelsen om at feilene ikke blir lest opp,
+  kom i alle fire svarene med skillen, mot to av fire uten. Med to kjøringer per variant
+  og modell kan forskjellene være støy. Vi legger ikke til en regel for designsystemer
+  nå: med skillen antok bare ett svar noe om koblingene, og rettelsen for opplesingen er
+  den samme uansett. Antakelsen om opplesingen er et åpent funn.
 
 ### Laster agenten skillen?
 

@@ -32,12 +32,12 @@ begge.
 grensesnittet og de tre sikkerhetsskillene i gjennomgangen. Hver sikkerhetsskill går
 bare gjennom filene den gjelder for. En hindring som bryter et suksesskriterium som
 gjelder, er et funn som betyr noe, med mindre kravene til prosjektet sier at universell
-utforming ikke gjelder. Da retter `polish` hindringen som en kosmetisk endring. Er en av
-skillene ikke installert, hopper `polish` over den skillen og sier fra i rapporten.
-Endrer branchen grensesnittet og prosjektet har komponenttester, skriver `polish` tester
-for oppførselen med `guided-click-through` før første runde. Rapporten slutter med en
-sjekkliste fra samme skill når testene ikke viser alt, eller når et valg er lettere å ta
-i appen.
+utforming ikke gjelder. Sier kravene det, retter `polish` hindringen som en kosmetisk
+endring. Er en av skillene ikke installert, hopper `polish` over den skillen og sier fra
+i rapporten. Endrer branchen grensesnittet og prosjektet har komponenttester, skriver
+`polish` tester for oppførselen med `guided-click-through` før første runde. Rapporten
+slutter med en sjekkliste fra samme skill når testene ikke viser alt, eller når et valg
+er lettere å ta i appen.
 
 `guided-click-through` starter vanligvis ikke appen og bruker ingen nettleser. Har
 prosjektet komponenttester, tester agenten oppførselen selv. Mangler prosjektet slike
@@ -86,10 +86,9 @@ Skriv linjen for `universell-utforming` i `AGENTS.md` i prosjektet, så sjekker 
 hver endring i grensesnittet. Se [Linjer i AGENTS.md](#linjer-i-agentsmd).
 
 **Merk: ingen fagperson har gått gjennom `universell-utforming`.** En KI-agent skrev
-skillen ut fra offentlige kilder: sjekklisten i UX Norge, Uutilsynet, W3C, WebAIM og
-GOV.UK. KI-agenter gikk gjennom skillen mot kildene og mot Designsystemet og Aksel, og
-vurderte svarene i testene. Ingen person med fagkunnskap om
-universell utforming har kontrollert reglene eller resultatene.
+skillen ut fra offentlige kilder (se [Lisens](#lisens)). KI-agenter gikk gjennom skillen
+mot kildene og vurderte svarene i testene. Ingen person med fagkunnskap om universell
+utforming har kontrollert reglene eller resultatene.
 
 - Bruk skillen som en hjelp til å finne og rette hindringer, ikke som bevis for at en
   løsning oppfyller kravene.
@@ -275,8 +274,7 @@ noe fra OWASP.
 `universell-utforming` har også bare egen tekst. Kildene står i skillen: sjekklisten til
 Frank Dahle (Digdir) i UX Norge, Uutilsynet, W3C WAI med ARIA Authoring Practices Guide,
 GOV.UK, WebAIM, Designsystemet fra Digdir, Aksel fra NAV og
-[WCAG 2.1](https://www.w3.org/TR/WCAG21/). Sjekklisten i UX Norge
-oppgir ingen lisens, og lisensen til W3C tillater ikke endrede kopier. Skillen gjengir
-derfor innholdet med egne ord og bruker bare numrene på suksesskriteriene i WCAG. Skillen
-er ikke utgitt eller godkjent av UX Norge, Digdir, Uutilsynet, W3C, WebAIM, NAV eller
-GOV.UK.
+[WCAG 2.1](https://www.w3.org/TR/WCAG21/). Sjekklisten i UX Norge oppgir ingen lisens,
+og lisensen til W3C tillater ikke endrede kopier. Skillen gjengir derfor innholdet med
+egne ord og bruker bare numrene på suksesskriteriene i WCAG. Skillen er ikke utgitt
+eller godkjent av UX Norge, Digdir, Uutilsynet, W3C, WebAIM, NAV eller GOV.UK.
