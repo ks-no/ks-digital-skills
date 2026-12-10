@@ -104,6 +104,9 @@ SECURITY.md                          # how to report a vulnerability (Norwegian)
   exempt.
 - No trailing whitespace in markdown files, and markdown files must not be empty.
 - All text files are UTF-8.
+- No invisible characters in any text file: no direction marks, zero-width characters,
+  tag characters or other characters in the Unicode categories Cf and Co. A reviewer
+  cannot see them, but an agent reads them.
 - Follow the style of existing `SKILL.md` files for tone and structure.
 
 ## Testing a rule change
