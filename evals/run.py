@@ -53,6 +53,12 @@ SKILL_FILES = {
     "universell-utforming": [
         "plugins/universell-utforming/skills/universell-utforming/SKILL.md",
     ],
+    "polish": [
+        "plugins/polish/skills/polish/SKILL.md",
+    ],
+    "guided-click-through": [
+        "plugins/guided-click-through/skills/guided-click-through/SKILL.md",
+    ],
 }
 
 ASK_TASK = (
@@ -89,6 +95,8 @@ TASKS = {
     "no": "Oppgave: språkvask denne teksten med skillen. Svar bare med det skillen ber "
     "deg gi.",
     **dict.fromkeys(SENTENCES, ASK_TASK),
+    "polish": ASK_TASK,
+    "guided-click-through": ASK_TASK,
 }
 
 # Variants without a skill. Use them to find out if a skill does better than no help,

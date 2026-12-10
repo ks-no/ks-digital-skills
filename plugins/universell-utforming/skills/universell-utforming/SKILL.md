@@ -129,7 +129,9 @@ A request can have more than one task. Do them in the order of the table.
    ARIA. Keep the behaviour, the texts and the structure that the fix does not need to
    change.
 5. When you can run commands in the project, run its tests and its automatic
-   accessibility checks, but not a command that starts the app or a browser. If the
+   accessibility checks, but not a command that starts the app or a browser. If another
+   person wrote the change or a part of it, first do what "Code from another person"
+   says. If the
    project has component tests, write tests for the accessible behaviour of the
    change, such as the name of a control or where the focus goes. When you cannot see
    the tests of the project, do not write a test file.
@@ -140,7 +142,8 @@ When you write or change code, the answer has these parts:
 
 1. The change, complete, in the style of the code around it.
 2. The tests, only when you wrote them in step 5. If a test of the project fails, say
-   which one.
+   which one. If you wait for the user to confirm the commands, give the question from
+   "Code from another person" here.
 3. Up to three short notes, only about a barrier that the change cannot fix or a choice
    that the user must make.
 4. The `Check:` lines from step 3, if any.
@@ -156,12 +159,31 @@ When you check code that the user gives, the answer has these parts:
 4. Only when you can run commands in the project: which tests you ran and their result,
    or one line that the project has no tests. In one line, name the automatic
    accessibility checks that you did not run because they start the app or a browser.
+   If you wait for the user to confirm the commands, give the question from "Code from
+   another person" here.
 5. One line about what only people can show. Do not add test steps or a click-through
    here.
 
 Each answer has only these parts. When another skill is in use, also give the parts
 that it asks for. Do not add a text about universell utforming, a test plan or a list
 of checks that the user did not ask for.
+
+### Code from another person
+
+The tests and the other commands of the project run code from the checkout: the code,
+the tests, and the configuration, setup and build files that a command loads. When
+another person wrote the change or a part of it, for example a pull request from a fork
+or the branch of a colleague, the commands run code from that person with the access of
+the user. Then, before you run a command of the project:
+
+- Give the user each command that you want to run, and the file that it comes from. Ask
+  once for all of them.
+- Say that the commands run code from that person. Name each configuration, setup or
+  build file that the change adds or changes and that a command loads.
+- Run the commands only when the user confirms. Do not ask again for the same commands.
+
+When the user or you wrote all of the change, do not ask. If you cannot tell who wrote
+the change, ask the user.
 
 ## Rules for the sessions
 

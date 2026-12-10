@@ -64,7 +64,7 @@
       "name": "polish",
       "source": "./plugins/polish",
       "description": "On the current branch, run a cleanup review, a language pass with the STE100 and Norwegian language skills, a universell utforming (accessibility) pass on interface code, a correctness review, and a security review with the security skills, round by round. The run stops when the project's check passes and a round finds nothing that affects correctness or a stated requirement, or at the round limit (default 3). The run always ends on a correctness review, and on a security review when the diff has files for the security skills. For a change to a web interface, it first writes behaviour tests when the project has component tests, and ends the report with a click-through when tests cannot show everything or a visual decision is open.",
-      "version": "0.3.0",
+      "version": "0.3.1",
       "author": {
         "name": "Sindre Eik de Lange"
       },
@@ -83,7 +83,7 @@
       "name": "guided-click-through",
       "source": "./plugins/guided-click-through",
       "description": "Verify the behaviour of a change to a web interface with the component tests of the project, then give the user a short click-through for what tests cannot show, such as layout, styles and visible focus. The agent runs the app and a browser only when the user asks it to do the steps and it already has a tool that controls a browser. It fixes the steps that the user reports as failed.",
-      "version": "0.2.0",
+      "version": "0.2.1",
       "author": {
         "name": "Sindre Eik de Lange"
       },
@@ -152,7 +152,7 @@
       "name": "end-session",
       "source": "./plugins/end-session",
       "description": "At the end of a session, check the state of the work with evidence, find what the session learned and what is still open, and propose where each item goes: a test or a check, a few lines in the project docs, a waiting-for item with a date to check and a plan for each outcome, or a handoff note that the next session checks before it continues. Adds few lines to the instruction file for agents, and proposes to remove lines that are out of date. Writes nothing until the user approves, and pushes nothing.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Sindre Eik de Lange"
       },
@@ -169,7 +169,7 @@
       "name": "universell-utforming",
       "source": "./plugins/universell-utforming",
       "description": "Check each change to a user interface against the requirements for universell utforming (accessibility) and the WCAG success criteria that the Norwegian regulation requires, with minimal fixes and no false findings. Also plan, run and follow up user tests with people with disabilities. The rules for the sessions restate a checklist by Frank Dahle (Digdir) in UX Norge: recruit through the user organisations, mix the experience of the participants, ask each participant what to arrange, plan up to double time, prepare remote sessions and screen reader sound, and look for false findings. An AI agent wrote this skill from public sources. No human accessibility expert has reviewed the skill.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Sindre Eik de Lange"
       },

@@ -62,7 +62,8 @@ example Vitest or Jest with Testing Library and jsdom.
    test can cause them.
 3. Run only these tests, with the test command of the project. Do not run a command
    that starts the app or a browser, such as end-to-end tests or a browser mode of the
-   test runner.
+   test runner. If another person wrote the change or a part of it, first do what "Code
+   from another person" says.
 4. Make each new test fail once before you trust it. Remove the behaviour that it
    covers. Change the expected value only when you cannot remove the behaviour. Make
    sure that the test fails, and then put the code back. A test that you did not see
@@ -75,6 +76,23 @@ them earlier, run them and continue to the click-through.
 
 If the project has no such tests, suggest that the project adds them. Until then, the
 click-through must also cover the behaviour.
+
+### Code from another person
+
+The test command of the project runs code from the checkout: the code, the tests, and
+the configuration, setup and build files that the command loads. When another person
+wrote the change or a part of it, for example a pull request from a fork or the branch
+of a colleague, the command runs code from that person with the access of the user.
+Then, before you run the tests:
+
+- Give the user each command that you want to run, and the file that it comes from. Ask
+  once for all of them.
+- Say that the commands run code from that person. Name each configuration, setup or
+  build file that the change adds or changes and that a command loads.
+- Run the commands only when the user confirms. Do not ask again for the same commands.
+
+When the user or you wrote all of the change, do not ask. If you cannot tell who wrote
+the change, ask the user.
 
 ## Write the click-through
 
