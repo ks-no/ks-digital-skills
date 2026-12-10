@@ -72,6 +72,9 @@ run the check in this section:
 - Run the check in section 7 only when the user answers yes to the question. Until
   then, the check is "not run".
 
+Code from a pull request or a fork is code from another person, also when the commits
+show the name of the user. Anyone can set the author of a commit.
+
 When the user or you wrote all of the code, do not ask. If you cannot tell who wrote the
 code, ask the user in section 6.
 

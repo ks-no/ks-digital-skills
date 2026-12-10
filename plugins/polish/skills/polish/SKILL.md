@@ -49,8 +49,10 @@ without it.
 If another person wrote the change or a part of it, for example a pull request from a
 fork or the branch of a colleague, the check runs code from that person with the access
 of the user: the code, the tests, and the configuration, setup and build files that the
-check loads. The output of `git log <base>..HEAD` shows the authors. Then, before round 1
-and before you run the tests of `guided-click-through`:
+check loads. `git log <base>..HEAD` can show another author, but it cannot show that the
+user wrote a commit, because anyone can set the author of a commit. Code from a pull
+request or a fork is code from another person, also when the commits show the name of
+the user. Then, before round 1 and before you run the tests of `guided-click-through`:
 
 - Give the user each command that the run uses: the check, the tests of
   `guided-click-through`, and the tests and automatic accessibility checks of the

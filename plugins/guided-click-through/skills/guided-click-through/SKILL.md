@@ -91,6 +91,9 @@ Then, before you run the tests:
   build file that the change adds or changes and that a command loads.
 - Run the commands only when the user confirms. Do not ask again for the same commands.
 
+Code from a pull request or a fork is code from another person, also when the commits
+show the name of the user. Anyone can set the author of a commit.
+
 When the user or you wrote all of the change, do not ask. If you cannot tell who wrote
 the change, ask the user.
 
