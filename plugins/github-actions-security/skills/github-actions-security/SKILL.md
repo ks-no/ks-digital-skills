@@ -160,9 +160,20 @@ Hardening that stops the workflow does not help. Check these points:
 ## Tools in the project
 
 If the project already runs zizmor or actionlint (in CI, in a pre-commit file or as
-a documented command), run it with the command of the project and include the
-result. Do not install a tool. You can suggest one in a `Suggestion:` line. The
-project adds it only when the user asks.
+a documented command), you can run it with the command of the project and include
+the result. A command of the project runs code from the files in the checkout, for
+example a pre-commit hook, a Makefile target or a script in `package.json`. The
+author of a change controls these files.
+
+- Before you run the command, give the user the exact command and the file that it
+  comes from. Run it only when the user confirms.
+- If the change adds or changes the command, or a file that the command runs, do not
+  run it. Report this in your answer.
+- If the change comes from another person, for example a pull request from a fork,
+  tell the user that the command runs code from that person on the user's machine.
+
+Do not install a tool. You can suggest one in a `Suggestion:` line. The project adds
+it only when the user asks.
 
 ## References
 

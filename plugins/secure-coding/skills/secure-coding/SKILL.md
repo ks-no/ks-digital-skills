@@ -152,9 +152,22 @@ For OAuth2, OpenID Connect, Maskinporten and ID-porten, load
 ## Tools in the project
 
 If the project already runs a scanner, such as CodeQL, Semgrep with project rules,
-SpotBugs, Bandit or the .NET analyzers, run it with the command of the project and
-include the result. Do not install a tool. You can suggest one in a `Suggestion:`
-line. The project adds it only when the user asks.
+SpotBugs, Bandit or the .NET analyzers, you can run it with the command of the
+project and include the result. A command of the project runs code from the files in
+the checkout, for example a pre-commit hook, a Makefile target or a build script. A
+scanner that builds the code, such as SpotBugs, the .NET analyzers or CodeQL for a
+compiled language, also runs the build scripts. The author of a change controls these
+files.
+
+- Before you run the command, give the user the exact command and the file that it
+  comes from. Run it only when the user confirms.
+- If the change adds or changes the command, or a file that the command runs, do not
+  run it. Report this in your answer.
+- If the change comes from another person, for example a pull request from a fork,
+  tell the user that the command runs code from that person on the user's machine.
+
+Do not install a tool. You can suggest one in a `Suggestion:` line. The project adds
+it only when the user asks.
 
 ## References
 
