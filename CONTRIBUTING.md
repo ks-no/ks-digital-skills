@@ -166,3 +166,7 @@ dem. Endrer du en innstilling, endre også listen her.
   reporting» er på.
 - **Secrets**: ingen workflow i repoet bruker secrets. Trenger en ny workflow en secret,
   ta det opp i en issue først.
+- **Repository secrets**: repoet har repository secrets med verdier som ikke virker. En
+  repository secret går foran en secret fra organisasjonen med samme navn. Ikke slett
+  dem. Får organisasjonen en ny secret som dette repoet har tilgang til, legg til en
+  repository secret med samme navn og en verdi som ikke virker.

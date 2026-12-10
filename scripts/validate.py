@@ -10,6 +10,7 @@ import os
 import re
 import subprocess
 import sys
+import unicodedata
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -75,6 +76,25 @@ def list_files():
     return sorted(files)
 
 
+def invisible(ch):
+    """Return True for a character that a reviewer cannot see but an agent reads.
+
+    Unicode category Cf holds the direction marks and overrides, the zero-width
+    characters, the byte order mark and the tag characters (U+E0000 to U+E007F).
+    Category Co is private use. Text in a skill can hide an instruction with them.
+    """
+    return unicodedata.category(ch) in ("Cf", "Co")
+
+
+def lines_with_invisible(text):
+    found = {}
+    for i, line in enumerate(text.splitlines(), 1):
+        for ch in line:
+            if invisible(ch):
+                found.setdefault(i, f"U+{ord(ch):04X}")
+    return [f"{i} ({code})" for i, code in found.items()]
+
+
 def lines_with(text, needle):
     return [str(i) for i, line in enumerate(text.splitlines(), 1) if needle in line]
 
@@ -91,6 +111,10 @@ def check_text_file(path):
     except UnicodeDecodeError as exc:
         error(path, f"not valid UTF-8 ({exc.reason} at byte {exc.start})")
         return None
+
+    found = lines_with_invisible(text)
+    if found:
+        error(path, f"invisible character on line {', '.join(found)}")
 
     if not path.name.startswith("LICENSE"):
         found = lines_with(text, LONG_DASH)
