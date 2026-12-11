@@ -46,6 +46,27 @@ starts the app, a server or a browser, such as end-to-end tests, and name it in 
 report. If the project has no check, say so in the report, and use the stop rule
 without it.
 
+If another person wrote the change or a part of it, for example a pull request from a
+fork or the branch of a colleague, the check runs code from that person with the access
+of the user: the code, the tests, and the configuration, setup and build files that the
+check loads. `git log <base>..HEAD` shows the authors, but anyone can set the author of
+a commit. Code from a pull request that another account opened, or from a fork that
+another account owns, is code from another person, also when the commits show the name
+of the user. Then, before round 1 and before you run the tests of
+`guided-click-through`:
+
+- Give the user each command that the run uses: the check, the tests of
+  `guided-click-through`, and the tests and automatic accessibility checks of the
+  universell utforming pass. Give the file that each command comes from.
+- Say that the commands run code from that person. Name each configuration, setup or
+  build file that the diff adds or changes and that a command loads.
+- Wait until the user confirms. Ask once for the run, not in each round. If the user
+  says no, do the run without these commands, say so in the report, and use the stop
+  rule without the check.
+
+When the user or you wrote all of the change, do not ask. If you cannot tell who wrote
+the change, ask the user.
+
 In a pnpm project, for example, the check can be `pnpm lint`, `pnpm test`, and the
 `test:*` gates that the change touches. It can also be a snapshot or contract test that
 must stay byte-identical to the default branch, unless the change is meant to move it.

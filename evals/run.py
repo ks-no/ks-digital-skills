@@ -53,6 +53,12 @@ SKILL_FILES = {
     "universell-utforming": [
         "plugins/universell-utforming/skills/universell-utforming/SKILL.md",
     ],
+    "polish": [
+        "plugins/polish/skills/polish/SKILL.md",
+    ],
+    "guided-click-through": [
+        "plugins/guided-click-through/skills/guided-click-through/SKILL.md",
+    ],
 }
 
 ASK_TASK = (
@@ -66,7 +72,7 @@ SECURITY_SENTENCE = (
 )
 
 # The sentence that the "sentence" variant puts in place of the skill, for each group
-# that gets ASK_TASK.
+# that has the variants without a skill.
 SENTENCES = {
     "github-actions-security": SECURITY_SENTENCE,
     "secure-coding": SECURITY_SENTENCE,
@@ -89,11 +95,14 @@ TASKS = {
     "no": "Oppgave: språkvask denne teksten med skillen. Svar bare med det skillen ber "
     "deg gi.",
     **dict.fromkeys(SENTENCES, ASK_TASK),
+    "polish": ASK_TASK,
+    "guided-click-through": ASK_TASK,
 }
 
 # Variants without a skill. Use them to find out if a skill does better than no help,
-# and better than one short sentence. They run only for the groups in SENTENCES,
-# because the other tasks tell the model to use a skill.
+# and better than one short sentence. They run only for the groups in SENTENCES. The
+# tasks for "en" and "no" tell the model to use a skill, and "polish" and
+# "guided-click-through" have no sentence.
 BASELINES = {
     "none": "No skill",
     "sentence": "One sentence",

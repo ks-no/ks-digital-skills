@@ -51,8 +51,34 @@ Use evidence from now, not your memory of the session.
 5. If the code changed after the last run of the check of the project, run the check
    again. Leave out each gate that starts the app, a server or a browser, and each step
    that changes files, such as a formatter that fixes the code. Report the
-   command and the result. If you do not run it, write "not run". Never write that the
-   tests pass when you did not see the output in this session.
+   command and the result. If you do not run it, write "not run". If another person
+   wrote the code of the branch or a part of it, do what "Code from another person"
+   says. Never write that the tests pass when you did not see the output in this
+   session.
+
+### Code from another person
+
+The check of the project runs code from the checkout: the code, the tests, and the
+configuration, setup and build files that it loads. When another person wrote the code
+of the branch or a part of it, for example a pull request from a fork or the branch of a
+colleague, the check runs code from that person with the access of the user. Then do not
+run the check in this section:
+
+- Ask about the check, and about the validation of step 7.2 when a proposal changes a
+  file that the validation checks. Ask as one question in section 6, not as a proposal,
+  so that a reply of "ok" to the proposals does not run them. Give each exact command
+  and the file that it comes from.
+- Say that the commands run code from that person. Name each configuration, setup or
+  build file that the change adds or changes and that a command loads.
+- Run the commands in section 7 only when the user answers yes to the question. Until
+  then, the check is "not run".
+
+Code from a pull request that another account opened, or from a fork that another
+account owns, is code from another person, also when the commits show the name of the
+user. Anyone can set the author of a commit.
+
+When the user or you wrote all of the code, do not ask. If you cannot tell who wrote the
+code, ask the user in section 6.
 
 ## 2. Find the candidates
 
@@ -221,6 +247,8 @@ Reply "ok" to do all, the numbers to do, such as "1, 3", or a change, such as "2
 1. Do only the items that the user approved, with the words that the user approved.
    Write the rest of the note in the same way as the texts in section 6.
 2. If you changed a file that the validation of the project checks, run the validation.
+   If another person wrote the code of the branch or a part of it, run it only when
+   the user answers yes to the question in section 6.
 3. Commit only when the user approves it. Give the push command to the user.
 4. End with:
    - one line for each item that you wrote, and where,

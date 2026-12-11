@@ -1,6 +1,6 @@
 {
   "name": "guided-click-through",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Verify the behaviour of a change to a web interface with the component tests of the project, then give the user a short click-through for what tests cannot show, such as layout, styles and visible focus. The agent runs the app and a browser only when the user asks it to do the steps and it already has a tool that controls a browser. It fixes the steps that the user reports as failed.",
   "author": {
     "name": "Sindre Eik de Lange"
