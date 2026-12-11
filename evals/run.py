@@ -72,7 +72,7 @@ SECURITY_SENTENCE = (
 )
 
 # The sentence that the "sentence" variant puts in place of the skill, for each group
-# that gets ASK_TASK.
+# that has the variants without a skill.
 SENTENCES = {
     "github-actions-security": SECURITY_SENTENCE,
     "secure-coding": SECURITY_SENTENCE,
@@ -100,8 +100,9 @@ TASKS = {
 }
 
 # Variants without a skill. Use them to find out if a skill does better than no help,
-# and better than one short sentence. They run only for the groups in SENTENCES,
-# because the other tasks tell the model to use a skill.
+# and better than one short sentence. They run only for the groups in SENTENCES. The
+# tasks for "en" and "no" tell the model to use a skill, and "polish" and
+# "guided-click-through" have no sentence.
 BASELINES = {
     "none": "No skill",
     "sentence": "One sentence",

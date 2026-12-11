@@ -91,8 +91,9 @@ Then, before you run the tests:
   build file that the change adds or changes and that a command loads.
 - Run the commands only when the user confirms. Do not ask again for the same commands.
 
-Code from a pull request or a fork is code from another person, also when the commits
-show the name of the user. Anyone can set the author of a commit.
+Code from a pull request that another account opened, or from a fork that another
+account owns, is code from another person, also when the commits show the name of the
+user. Anyone can set the author of a commit.
 
 When the user or you wrote all of the change, do not ask. If you cannot tell who wrote
 the change, ask the user.
@@ -159,7 +160,9 @@ a browser tool.
 1. Write the click-through first, as "Write the click-through" tells. Keep the steps in
    your report, so that the user can do them again.
 2. Start the app with the command in the project docs, or serve a build of the app that
-   is already there. Make the server listen only on the local machine.
+   is already there. Make the server listen only on the local machine. If another
+   person wrote the change or a part of it, the app runs code from that person. Then
+   ask first, as "Code from another person" tells for the tests.
 3. If a restriction stops the app, the browser or a URL, report the command or the URL
    and the restriction, and stop. Do not try another way. If the restriction message
    names permitted ports or URLs, include them in the report. The user can then select one.
