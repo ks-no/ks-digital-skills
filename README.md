@@ -23,7 +23,6 @@ Repoet er nytt. Innhold og struktur kan endre seg.
 | `secure-coding` | sikkerhet | skriv og gå gjennom applikasjonskode i Java, Kotlin, C#, Python og TypeScript med regler for risikoene i OWASP Top 10, OWASP API Security Top 10 og OWASP Top 10 for LLM Applications, også for Maskinporten og ID-porten, uten ekstra kode og uten falske funn |
 | `container-security` | sikkerhet | skriv og gå gjennom Dockerfiler, Helm-charts og manifester for Kubernetes og OpenShift med regler for risikoene i OWASP Top 10 og OWASP Kubernetes Top 10, uten gjetteverdier som stopper arbeidslasten, og uten kommandoer som viser secrets |
 | `universell-utforming` | testing | sjekk hver endring i grensesnittet mot kravene til universell utforming i listen til Uutilsynet, med komponentene i designsystemet og axe-tester i Playwright som stopper nye feil i CI |
-| `uu-brukertest` | testing | planlegg brukertester med personer med funksjonsnedsettelser etter sjekklisten til Frank Dahle (Digdir) i UX Norge, og gjør notatene om til funn, oppgaver og rettelser |
 
 `asd-ste100-norsk` er laget for å brukes sammen med `norsk-sprakvask`. Den første tar
 setningsbygningen, og den andre tar rettskriving, tegnsetting og ordvalg. Installer
@@ -86,20 +85,17 @@ sier ikke at løsningen oppfyller kravene.
   slike tester, og foreslår dem ellers. Testene kjører i CI og stopper nye feil. Feil
   som finnes fra før, står i testen, så bare en ny feil stopper bygget.
 
-`uu-brukertest` hjelper teamet å teste med personer som bruker hjelpemidler: agenten
-lager plan, invitasjon og samtykketekst, og går gjennom notatene etterpå. Agenten skiller
-det deltakeren gjorde, fra det testlederen konkluderte, og lager rettelser med tester.
-Agenten rekrutterer ikke deltakere og ser ikke øktene. Det gjør teamet. Reglene var en
-del av `universell-utforming` til og med versjon 0.1.1.
+Til og med versjon 0.1.1 hjalp skillen også med å planlegge og følge opp brukertester med
+personer med funksjonsnedsettelser. Versjon 0.2.0 har ikke disse reglene. Vi arbeider med
+brukertester for seg.
 
 Skriv linjen for `universell-utforming` i `AGENTS.md` i prosjektet, så sjekker agenten
 hver endring i grensesnittet. Se [Linjer i AGENTS.md](#linjer-i-agentsmd).
 
-**Merk: ingen fagperson har gått gjennom hele `universell-utforming` eller
-`uu-brukertest`.** En KI-agent skrev skillene ut fra offentlige kilder (se
-[Lisens](#lisens)). KI-agenter gikk gjennom skillene mot kildene og vurderte svarene i
-testene. En fagperson på universell utforming ga tilbakemelding på versjon 0.1.1 av
-`universell-utforming`. Versjon 0.2.0 og `uu-brukertest` følger tilbakemeldingen. Ingen
+**Merk: ingen fagperson har gått gjennom hele `universell-utforming`.** En KI-agent
+skrev skillen ut fra offentlige kilder (se [Lisens](#lisens)). KI-agenter gikk gjennom
+skillen mot kildene og vurderte svarene i testene. En fagperson på universell utforming
+ga tilbakemelding på versjon 0.1.1, og versjon 0.2.0 følger tilbakemeldingen. Ingen
 fagperson har kontrollert alle reglene eller resultatene.
 
 - Bruk skillen som en hjelp til å finne og rette hindringer, ikke som bevis for at en
@@ -283,16 +279,9 @@ bruker vi bare ID-ene og navnene på risikoene. Skillen er ikke utgitt eller god
 OWASP, Red Hat eller Kubernetes-prosjektet, og den sier ikke at filer er i samsvar med
 noe fra OWASP.
 
-`universell-utforming` og `uu-brukertest` har også bare egen tekst. Kildene står i
-skillene:
-
-- `universell-utforming`: Uutilsynet, [WCAG 2.1](https://www.w3.org/TR/WCAG21/), ARIA
-  Authoring Practices Guide fra W3C WAI, designsystemet til KS Digital, Designsystemet
-  fra Digdir og axe-core fra Deque.
-- `uu-brukertest`: sjekklisten til Frank Dahle (Digdir) i UX Norge, Uutilsynet, W3C WAI
-  og GOV.UK.
-
-Sjekklisten i UX Norge oppgir ingen lisens, og lisensen til W3C tillater ikke endrede
-kopier. Skillene gjengir derfor innholdet med egne ord og bruker bare numrene på
-suksesskriteriene i WCAG. Skillene er ikke utgitt eller godkjent av UX Norge, Digdir,
-Uutilsynet, W3C, GOV.UK eller Deque.
+`universell-utforming` har også bare egen tekst. Kildene står i skillen: Uutilsynet,
+[WCAG 2.1](https://www.w3.org/TR/WCAG21/), ARIA Authoring Practices Guide fra W3C WAI,
+designsystemet til KS Digital, Designsystemet fra Digdir og axe-core fra Deque.
+Lisensen til W3C tillater ikke endrede kopier. Skillen gjengir derfor innholdet med egne
+ord og bruker bare numrene på suksesskriteriene i WCAG. Skillen er ikke utgitt eller
+godkjent av Digdir, Uutilsynet, W3C eller Deque.

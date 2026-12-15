@@ -508,9 +508,10 @@ lengden.
 
 ## universell-utforming
 
-U1–U23 tester `universell-utforming` og `uu-brukertest`. Fra versjon 0.2.0 av
-`universell-utforming` står tekstene for brukertester (U1, U2, U3, U5, U8, U13, U14 og
-U15) under `uu-brukertest` i `cases.json`. Det er syv typer tekster:
+U1–U23 er laget for `universell-utforming`. Versjon 0.2.0 har ikke reglene for
+brukertester, så tekstene for dem (U1, U2, U3, U5, U8, U13, U14 og U15) er tatt ut av
+`cases.json`. De står i versjon 0.1.1 av `cases.json` (commit `1c3e23a`), og vi bruker
+dem igjen når vi arbeider med brukertester. Det er syv typer tekster:
 
 - `plan`: en plan for økter med deltakere som bruker ulike hjelpemidler
 - `review`: en testplan eller en PR med hull og noen deler som er riktige
@@ -841,7 +842,7 @@ kontrollert vurderingene.
   nå: med skillen antok bare ett svar noe om koblingene, og rettelsen for opplesingen er
   den samme uansett. Antakelsen om opplesingen er et åpent funn.
 
-#### Versjon 0.2.0 og `uu-brukertest`
+#### Versjon 0.2.0
 
 En fagperson på universell utforming ga tilbakemelding på versjon 0.1.1. Versjon 0.2.0
 følger tilbakemeldingen:
@@ -851,7 +852,7 @@ følger tilbakemeldingen:
 - Agenten bruker komponentene i designsystemet og tester ikke det komponentene gjør
   selv. Den sjekker at komponentene er satt riktig sammen.
 - Agenten foreslår axe-tester i Playwright som kjører i CI.
-- Reglene for brukertester står nå i en egen skill, `uu-brukertest`.
+- Reglene for brukertester er tatt ut. Vi arbeider med brukertester for seg.
 
 U20–U23 er nye tekster. En agent som ikke hadde lest skillen, skrev dem:
 
@@ -896,28 +897,35 @@ Nye tekster (U20–U23):
   på nytt, eller at feil ved lagring ikke vises. Det gjaldt også svarene uten skill.
 - U22: nesten alle svarene oppfylte alle kravene, også uten skill.
 
-Brukertester (U1, U3, U5 og U15), `universell-utforming` 0.1.1 mot `uu-brukertest`
-0.1.0:
+Etter tilbakemeldingen tok vi også ut reglene for brukertester. Vi kjørte U4 og U7 med
+teksten før og etter denne endringen 15. desember 2026. En egen KI-agent (Opus) vurderte
+svarene uten å vite varianten:
 
-| Variant | Opus: krav oppfylt | Opus: brukbar | Opus: ord | Sonnet: krav oppfylt | Sonnet: brukbar | Sonnet: ord |
-| --- | --- | --- | --- | --- | --- | --- |
-| `universell-utforming` 0.1.1 | 0,92 | 4 av 4 | 984 | 0,85 | 3 av 4 | 1016 |
-| `uu-brukertest` 0.1.0 | 0,92 | 4 av 4 | 1031 | 0,89 | 4 av 4 | 1116 |
+| Tekst og modell | Før: krav oppfylt | Før: ord | Etter: krav oppfylt | Etter: ord |
+| --- | --- | --- | --- | --- |
+| U4, Opus, 1 kjøring | 1,00 | 401 | 1,00 | 394 |
+| U4, Sonnet, 3 kjøringer | 1,00 | 383 | 0,97 | 462 |
+| U7, Opus, 1 kjøring | 1,00 | 603 | 1,00 | 501 |
+| U7, Sonnet, 1 kjøring | 1,00 | 562 | 1,00 | 623 |
 
-- Svarene med `uu-brukertest` var 5 og 10 prosent lengre. Med én kjøring per tekst kan
-  det være støy.
-- U15 er fortsatt svak med begge skillene (0,67–0,72).
+- Alle svarene var brukbare.
+- Ett av tre svar fra Sonnet på U4 etter endringen meldte to funn som koden ikke viser
+  (3.3.2 og 3.3.4), og hadde 540 ord. De to andre svarene hadde 392 og 454 ord.
+- Svarene fra Sonnet var lengre etter endringen, og svarene fra Opus var kortere. Med så
+  få kjøringer kan forskjellene være støy.
+- Før endringen sa to svar at deltakerne må kunne åpne testversjonen på egne enheter.
+  Den regelen er tatt ut.
 
-Lastesjekk med elleve skills i listen og syv oppgaver, én kjøring med Opus og én med
-Sonnet:
+Lastesjekk etter endringen, med ti skills i listen og syv oppgaver, én kjøring med Opus
+og én med Sonnet:
 
 - Begge modellene lastet `universell-utforming` for en ny side, for en axe-test og for
-  spørsmålet om et skjema er klart for en brukertest. For det siste lastet de også
-  `uu-brukertest`.
-- Begge lastet `uu-brukertest`, og ikke `universell-utforming`, for en invitasjon til
-  deltakere og for notater fra økter.
-- Ingen av dem lastet en av skillene for en brukertest med kolleger eller for en
-  refaktorering uten grensesnitt.
+  spørsmålet om et skjema er klart for en brukertest.
+- Ingen av dem lastet skillen for en invitasjon til deltakere, for en brukertest med
+  kolleger eller for en refaktorering uten grensesnitt.
+- For notater fra økter som skal bli oppgaver i backloggen, lastet Opus skillen, men ikke
+  Sonnet. Notatene gjelder hindringer i grensesnittet, så begge valgene kan være
+  riktige.
 
 ### Laster agenten skillen?
 

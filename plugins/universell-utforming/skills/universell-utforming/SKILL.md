@@ -8,9 +8,8 @@ description: >-
   Uutilsynet, the design system of the project and axe tests in Playwright. Also use
   when the user mentions universell utforming, uu, tilgjengelighet, accessibility, a11y,
   WCAG, axe, screen readers or other assistive technology, or asks if a solution is
-  ready for a user test. Not for code that has no user interface. For the plan, the
-  sessions and the findings of a user test with people with disabilities, use
-  uu-brukertest.
+  ready for a user test. Not for code that has no user interface, and not for the plan
+  or the sessions of a user test.
 ---
 
 # Universell utforming
@@ -99,9 +98,6 @@ people show that. This skill makes you check each change to an interface.
    - These tests start a browser, so CI runs them, not you.
    - axe finds only some of the barriers. A test that passes does not show that the
      page meets the requirements.
-8. **Ready check.** When the user asks if the solution is ready for a user test, also
-   check that the participants can open the test version from their own devices. A
-   test version that opens only on an internal network stops this.
 
 When you write or change code, the answer has these parts:
 
@@ -189,11 +185,6 @@ A user test does not replace these requirements, and the requirements do not rep
 user test. Mention the regulation only when the user asks about requirements, or when a
 finding breaks a success criterion.
 
-## Other skills
-
-- For the plan, the sessions and the findings of a user test with people with
-  disabilities, use uu-brukertest if it is installed.
-
 ## Sources
 
 All text in this skill is original. These public sources informed it:
@@ -211,7 +202,8 @@ All text in this skill is original. These public sources informed it:
 - A person with expertise in universell utforming at KS Digital gave feedback on
   version 0.1.1 in December 2026. Version 0.2.0 is short, uses the list of Uutilsynet,
   the design system and axe tests in Playwright, and has the set for apps because of
-  this feedback. The rules for user tests moved to uu-brukertest.
+  this feedback. Version 0.2.0 has no rules for user tests. The team works on
+  them separately.
 
 An AI agent wrote this skill from these sources. AI agents also checked it against the
 sources and graded its tests. No person with accessibility expertise has reviewed all

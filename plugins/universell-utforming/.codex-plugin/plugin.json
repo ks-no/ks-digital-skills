@@ -1,7 +1,7 @@
 {
   "name": "universell-utforming",
   "version": "0.2.0",
-  "description": "Check each change to a user interface against the requirements for universell utforming (accessibility), with the list of WCAG success criteria from Uutilsynet for websites and apps, with minimal fixes and no false findings. Use the components of the design system, check how they are put together, and add axe tests in Playwright that stop new errors in CI. For user tests with people with disabilities, use uu-brukertest. An AI agent wrote this skill from public sources. A person with accessibility expertise gave feedback on the skill, but no such person has reviewed all of it.",
+  "description": "Check each change to a user interface against the requirements for universell utforming (accessibility), with the list of WCAG success criteria from Uutilsynet for websites and apps, with minimal fixes and no false findings. Use the components of the design system, check how they are put together, and add axe tests in Playwright that stop new errors in CI. An AI agent wrote this skill from public sources. A person with accessibility expertise gave feedback on the skill, but no such person has reviewed all of it.",
   "author": {
     "name": "Sindre Eik de Lange"
   },
@@ -21,7 +21,7 @@
     "capabilities": [
       "Skills"
     ],
-    "longDescription": "Check each change to a user interface against the requirements for universell utforming (accessibility), with the list of WCAG success criteria from Uutilsynet for websites and apps, with minimal fixes and no false findings. Use the components of the design system, check how they are put together, and add axe tests in Playwright that stop new errors in CI. For user tests with people with disabilities, use uu-brukertest. An AI agent wrote this skill from public sources. A person with accessibility expertise gave feedback on the skill, but no such person has reviewed all of it.",
+    "longDescription": "Check each change to a user interface against the requirements for universell utforming (accessibility), with the list of WCAG success criteria from Uutilsynet for websites and apps, with minimal fixes and no false findings. Use the components of the design system, check how they are put together, and add axe tests in Playwright that stop new errors in CI. An AI agent wrote this skill from public sources. A person with accessibility expertise gave feedback on the skill, but no such person has reviewed all of it.",
     "defaultPrompt": [
       "Use the Universell utforming skill to check my change to the interface."
     ]

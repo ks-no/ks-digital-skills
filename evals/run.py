@@ -53,9 +53,6 @@ SKILL_FILES = {
     "universell-utforming": [
         "plugins/universell-utforming/skills/universell-utforming/SKILL.md",
     ],
-    "uu-brukertest": [
-        "plugins/uu-brukertest/skills/uu-brukertest/SKILL.md",
-    ],
     "polish": [
         "plugins/polish/skills/polish/SKILL.md",
     ],
@@ -89,10 +86,6 @@ SENTENCES = {
     "universell-utforming": (
         "Make the solution accessible. Follow WCAG and the requirements for universell "
         "utforming in Norway."
-    ),
-    "uu-brukertest": (
-        "Make the user test accessible. Follow the advice for user tests with people "
-        "with disabilities."
     ),
 }
 
