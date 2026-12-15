@@ -168,8 +168,8 @@
     {
       "name": "universell-utforming",
       "source": "./plugins/universell-utforming",
-      "description": "Check each change to a user interface against the requirements for universell utforming (accessibility) and the WCAG success criteria that the Norwegian regulation requires, with minimal fixes and no false findings. Also plan, run and follow up user tests with people with disabilities. The rules for the sessions restate a checklist by Frank Dahle (Digdir) in UX Norge: recruit through the user organisations, mix the experience of the participants, ask each participant what to arrange, plan up to double time, prepare remote sessions and screen reader sound, and look for false findings. An AI agent wrote this skill from public sources. No human accessibility expert has reviewed the skill.",
-      "version": "0.1.1",
+      "description": "Check each change to a user interface against the requirements for universell utforming (accessibility), with the list of WCAG success criteria from Uutilsynet for websites and apps, with minimal fixes and no false findings. Use the components of the design system, check how they are put together, and add axe tests in Playwright that stop new errors in CI. An AI agent wrote this skill from public sources. A person with accessibility expertise gave feedback on the skill, but no such person has reviewed all of it.",
+      "version": "0.2.0",
       "author": {
         "name": "Sindre Eik de Lange"
       },
@@ -178,8 +178,8 @@
         "accessibility",
         "universell-utforming",
         "wcag",
-        "user-testing",
-        "brukertesting"
+        "axe",
+        "design-system"
       ]
     }
   ]

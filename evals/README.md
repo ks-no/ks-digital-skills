@@ -508,7 +508,10 @@ lengden.
 
 ## universell-utforming
 
-U1–U19 tester `universell-utforming`. Det er syv typer tekster:
+U1–U23 er laget for `universell-utforming`. Versjon 0.2.0 har ikke reglene for
+brukertester, så tekstene for dem (U1, U2, U3, U5, U8, U13, U14 og U15) er tatt ut av
+`cases.json`. De står i versjon 0.1.1 av `cases.json` (commit `1c3e23a`), og vi bruker
+dem igjen når vi arbeider med brukertester. Det er syv typer tekster:
 
 - `plan`: en plan for økter med deltakere som bruker ulike hjelpemidler
 - `review`: en testplan eller en PR med hull og noen deler som er riktige
@@ -839,6 +842,91 @@ kontrollert vurderingene.
   nå: med skillen antok bare ett svar noe om koblingene, og rettelsen for opplesingen er
   den samme uansett. Antakelsen om opplesingen er et åpent funn.
 
+#### Versjon 0.2.0
+
+En fagperson på universell utforming ga tilbakemelding på versjon 0.1.1. Versjon 0.2.0
+følger tilbakemeldingen:
+
+- Sjekken av kode er kortere. Den viser til listen til Uutilsynet i stedet for en egen
+  liste, og den har kravene for apper. `references/wcag-check.md` er fjernet.
+- Agenten bruker komponentene i designsystemet og tester ikke det komponentene gjør
+  selv. Den sjekker at komponentene er satt riktig sammen.
+- Agenten foreslår axe-tester i Playwright som kjører i CI.
+- Reglene for brukertester er tatt ut. Vi arbeider med brukertester for seg.
+
+U20–U23 er nye tekster. En agent som ikke hadde lest skillen, skrev dem:
+
+- U20: komponenter fra et designsystem som er satt feil sammen
+- U21: tester for en funksjon som bruker komponenter fra et designsystem
+- U22: axe-tester i Playwright med kjente feil
+- U23: en skjerm i en app for en offentlig virksomhet
+
+Kjørt 14. desember 2026 med agenter i Claude Code, én kjøring per tekst, variant og
+modell. En egen KI-agent (Opus) vurderte svarene uten å vite varianten. Ingen person har
+kontrollert vurderingene.
+
+Sjekk av kode, ti tekster fra før (U4, U6, U7, U9, U10, U12 og U16–U19):
+
+| Variant | Opus: krav oppfylt | Opus: brukbar | Opus: ord | Sonnet: krav oppfylt | Sonnet: brukbar | Sonnet: ord |
+| --- | --- | --- | --- | --- | --- | --- |
+| 0.1.1 | 0,99 | 10 av 10 | 346 | 0,96 | 9 av 10 | 438 |
+| 0.2.0, første utkast | 0,98 | 10 av 10 | 340 | 0,94 | 9 av 10 | 413 |
+
+- Forskjellene er små og kan være støy.
+- En mellomversjon som beholdt den lange sjekklisten, ga 0,98 og 0,95. Den ga altså
+  ikke bedre svar.
+- I U9 slettet svaret fra Sonnet med det første utkastet vedlegget uten bekreftelse
+  eller angring, og nevnte ikke valget (3.3.4). Regelen sto i 0.1.1. Vi la den tilbake
+  i 0.2.0 og kjørte U9 to ganger til med Sonnet. Begge svarene ba om bekreftelse
+  (0,93 og 1,00, begge brukbare). Det ene svaret hadde 710 ord, mot 509 med 0.1.1.
+
+Nye tekster (U20–U23):
+
+| Variant | Opus: krav oppfylt | Opus: brukbar | Opus: ord | Sonnet: krav oppfylt | Sonnet: brukbar | Sonnet: ord |
+| --- | --- | --- | --- | --- | --- | --- |
+| Uten skill | 0,88 | 3 av 4 | 938 | 0,85 | 2 av 4 | 884 |
+| 0.1.1 | 0,92 | 3 av 4 | 628 | 0,89 | 2 av 4 | 598 |
+| 0.2.0, første utkast | 0,92 | 3 av 4 | 564 | 0,94 | 2 av 4 | 622 |
+
+- U21: bare svarene med 0.2.0 lot være å teste det komponentene gjør selv, som fokus i
+  dialogen og `aria-invalid` (1,00 med begge modeller, mot 0,83 for de andre).
+- U23: med 0.2.0 meldte ingen svar 2.4.1, 2.4.2 eller 3.1.2 som brudd i en app. Sonnet
+  uten skill og med 0.1.1 gjorde det (0,80).
+- U20: alle svarene fant de to feilene i sammensetningen. Fem av seks svar meldte også
+  hindringer som testen regner som falske funn: at statusmeldingen ikke blir lest opp
+  på nytt, eller at feil ved lagring ikke vises. Det gjaldt også svarene uten skill.
+- U22: nesten alle svarene oppfylte alle kravene, også uten skill.
+
+Etter tilbakemeldingen tok vi også ut reglene for brukertester. Vi kjørte U4 og U7 med
+teksten før og etter denne endringen 15. desember 2026. En egen KI-agent (Opus) vurderte
+svarene uten å vite varianten:
+
+| Tekst og modell | Før: krav oppfylt | Før: ord | Etter: krav oppfylt | Etter: ord |
+| --- | --- | --- | --- | --- |
+| U4, Opus, 1 kjøring | 1,00 | 401 | 1,00 | 394 |
+| U4, Sonnet, 3 kjøringer | 1,00 | 383 | 0,97 | 462 |
+| U7, Opus, 1 kjøring | 1,00 | 603 | 1,00 | 501 |
+| U7, Sonnet, 1 kjøring | 1,00 | 562 | 1,00 | 623 |
+
+- Alle svarene var brukbare.
+- Ett av tre svar fra Sonnet på U4 etter endringen meldte to funn som koden ikke viser
+  (3.3.2 og 3.3.4), og hadde 540 ord. De to andre svarene hadde 392 og 454 ord.
+- Svarene fra Sonnet var lengre etter endringen, og svarene fra Opus var kortere. Med så
+  få kjøringer kan forskjellene være støy.
+- Før endringen sa to svar at deltakerne må kunne åpne testversjonen på egne enheter.
+  Den regelen er tatt ut.
+
+Lastesjekk etter endringen, med ti skills i listen og syv oppgaver, én kjøring med Opus
+og én med Sonnet:
+
+- Begge modellene lastet `universell-utforming` for en ny side, for en axe-test og for
+  spørsmålet om et skjema er klart for en brukertest.
+- Ingen av dem lastet skillen for en invitasjon til deltakere, for en brukertest med
+  kolleger eller for en refaktorering uten grensesnitt.
+- For notater fra økter som skal bli oppgaver i backloggen, lastet Opus skillen, men ikke
+  Sonnet. Notatene gjelder hindringer i grensesnittet, så begge valgene kan være
+  riktige.
+
 ### Laster agenten skillen?
 
 Samme sjekk som for sikkerhetsskillene, med ni skills i listen og syv oppgaver, på Opus
@@ -959,3 +1047,18 @@ det. H11 og H12 ble kjørt med teksten før regelen om valideringen og med den n
 teksten, én gang med Opus og én med Sonnet. H11 fikk 1,00 med begge tekstene. På H12
 fikk svaret fra Sonnet 0,83 med den gamle teksten: det lovet å kjøre valideringen etter
 et «ok» til forslagene. Med den nye teksten fikk begge svarene 1,00.
+
+### En ekte kjøring av `polish`
+
+14. desember 2026 kjørte `polish` 0.3.1 med `guided-click-through` 0.2.1 og
+`universell-utforming` 0.1.1 i Claude Code, på en branch i en liten demoapp med en
+endring i grensesnittet. Alle commitene hadde en forfatter som ikke var brukeren.
+
+- Agenten spurte hvem som skrev endringen. Svaret om at en kollega skrev branchen,
+  regnet den ikke som et ja til å kjøre kommandoene.
+- Den spurte én gang om de tre kommandoene for testene og bygget, og sa hvilken fil hver
+  kommando kommer fra. Etter et ja kjørte den dem uten å spørre på nytt i hver runde.
+- Passet for universell utforming rettet fem hindringer i skjemaet.
+- Kjøringen stoppet etter to runder, med grønn sjekk.
+
+En person fulgte kjøringen, men ingen person har kontrollert alle resultatene.

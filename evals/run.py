@@ -84,8 +84,8 @@ SENTENCES = {
         "that we wait for."
     ),
     "universell-utforming": (
-        "Make the solution and the user test accessible. Follow WCAG and the advice "
-        "for user tests with people with disabilities."
+        "Make the solution accessible. Follow WCAG and the requirements for universell "
+        "utforming in Norway."
     ),
 }
 
